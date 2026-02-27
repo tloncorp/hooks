@@ -8,7 +8,7 @@
 ?~  channel  ~
 %+  murn
   (tap:on-v-posts:c (lot:on-v-posts:c posts.u.channel ~ `cutoff))
-|=  [=id-post:c post=(unit v-post:c)]
+|=  [=id-post:c post=(may:c v-post:c)]
 ^-  (unit effect:h)
-?~  post  ~
+?:  ?=(%| -.post)  ~
 `[%channels %channel nest.u.channel %post %del id-post]

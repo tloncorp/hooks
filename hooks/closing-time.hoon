@@ -44,9 +44,11 @@
 ++  create-essay
   |=  msg=cord
   ^-  essay:c
-  :*  :+  ~[[%inline ~[msg]]]
+  :*  :+  ~[[%inline ~[`inline:c`msg]]]
         our.bowl  :: Use our ship as author
         now.bowl
       [%chat ~]
+      ~
+      ~
   ==
 --
