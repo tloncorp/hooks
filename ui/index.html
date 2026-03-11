@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hooks</title>
+  <script type="module" src="/main.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>%hooks</h1>
+      <p>Channel automation for Urbit</p>
+    </header>
+    <main>
+      <section id="hooks-section" class="card">
+        <div class="section-header">
+          <h2>Hooks</h2>
+          <button id="add-btn" class="btn primary">+ Add Hook</button>
+        </div>
+        <div id="hooks-list"></div>
+      </section>
+
+      <section id="logs-section" class="card">
+        <div class="section-header">
+          <h2>Activity Log</h2>
+          <button id="clear-logs-btn" class="btn danger">Clear</button>
+        </div>
+        <div id="logs-list"></div>
+      </section>
+    </main>
+
+    <div id="modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modal-title">Add Hook</h2>
+          <button id="modal-close" class="btn-icon">&times;</button>
+        </div>
+        <form id="hook-form">
+          <input type="hidden" id="edit-id" value="">
+
+          <label for="hook-name">Name</label>
+          <input type="text" id="hook-name" placeholder="My Hook" required>
+
+          <label for="hook-trigger">When this happens...</label>
+          <select id="hook-trigger">
+            <option value="post-add">New post</option>
+            <option value="post-edit">Post edited</option>
+            <option value="post-delete">Post deleted</option>
+            <option value="reply-add">New reply</option>
+            <option value="reply-delete">Reply deleted</option>
+            <option value="react">Reaction added</option>
+          </select>
+
+          <fieldset>
+            <legend>In these channels</legend>
+            <div id="channels-list"></div>
+            <div class="add-row">
+              <select id="ch-kind">
+                <option value="chat">Chat</option>
+                <option value="diary">Diary</option>
+                <option value="heap">Heap</option>
+              </select>
+              <input type="text" id="ch-ship" placeholder="~ship">
+              <input type="text" id="ch-name" placeholder="channel-name">
+              <button type="button" id="add-channel-btn" class="btn small">+</button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Conditions (optional)</legend>
+            <div id="conditions-list"></div>
+            <div class="add-row">
+              <select id="cond-type">
+                <option value="from-ship">From ship</option>
+                <option value="content-contains">Content contains</option>
+              </select>
+              <input type="text" id="cond-value" placeholder="~ship or text">
+              <button type="button" id="add-condition-btn" class="btn small">+</button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Do this...</legend>
+            <select id="effect-type">
+              <option value="webhook">Fire webhook</option>
+              <option value="post-message">Post a message</option>
+              <option value="forward">Forward post</option>
+              <option value="react">Add reaction</option>
+              <option value="delete">Delete post</option>
+            </select>
+            <div id="effect-fields"></div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="button" id="cancel-btn" class="btn">Cancel</button>
+            <button type="submit" class="btn primary">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

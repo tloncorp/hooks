@@ -1,0 +1,12 @@
+::  NOTE: replace glob-http with your actual glob URL after uploading
+::  via the docket globulator in Landscape
+::
+:~  title+'Hooks'
+    info+'Webhook triggers for Urbit channels'
+    color+0x8e.44ad
+    version+[0 1 0]
+    website+''
+    license+'MIT'
+    base+'hooks'
+    glob-http+['PUT-GLOB-URL-HERE' 0v0]
+==

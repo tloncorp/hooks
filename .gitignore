@@ -1,1 +1,3 @@
 game.hoon
+node_modules/
+dist/
